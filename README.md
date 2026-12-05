@@ -10,7 +10,7 @@ A hospital meal-safety system that checks every tray against the patient's verif
 ![Django](https://img.shields.io/badge/Django-5.1-092E20?logo=django&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-service-009688?logo=fastapi&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-96%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-97%20passing-brightgreen)
 
 <!-- Replace YOUR-LINKEDIN-PROFILE-URL below with your LinkedIn profile link -->
 [![Connect on LinkedIn](https://img.shields.io/badge/Connect%20on-LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/md-mehedi-hasan-635630348/)
@@ -215,7 +215,7 @@ OR-Tools CP-SAT, RapidFuzz (candidate suggestions only), Tailwind CSS, Chart.js,
 
 ```bash
 pip install -r requirements/dev.txt
-pytest -o addopts=""                         # 96 tests: engine, rules, graph, state machines, API and role checks
+pytest -o addopts=""                         # 97 tests: engine, rules, graph, state machines, API and role checks
 python -m verification_service.evaluation    # false-safe rate on the 40-case allergy matrix (result: 0)
 ```
 

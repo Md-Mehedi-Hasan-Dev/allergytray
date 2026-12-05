@@ -121,3 +121,12 @@ def test_cross_contact_review_reopens_verification(demo):
     assert r.status_code == 200
     meal.refresh_from_db()
     assert meal.status == "READY_FOR_VERIFICATION"
+
+
+@pytest.mark.django_db
+def test_only_clinicians_write_recipes_and_rules(demo):
+    for role, expected in [("nurse", 403), ("kitchen", 403), ("auditor", 403)]:
+        c = client_for(role)
+        assert c.post("/api/v1/meals/", {"name": "x", "category": "lunch"}, format="json").status_code == expected
+        assert c.post("/api/v1/clinical-rules/", {}, format="json").status_code == expected
+    assert client_for("dietitian").post("/api/v1/meals/", {"name": "Test khichuri", "category": "lunch"}, format="json").status_code == 201

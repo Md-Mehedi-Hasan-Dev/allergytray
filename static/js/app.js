@@ -47,6 +47,11 @@ async function boot() {
   const section = parts[0] || 'home';
   renderNav(section);
   refreshAlertCount();
+  const entry = NAV.find(([k]) => k === section);
+  if (entry && entry[2] && !hasRole(...entry[2])) {
+    $('#page').innerHTML = `<div class="card card-pad"><h2>This page is not part of your role</h2><p class="muted mt-1">Your account does not have access to ${esc(entry[1])}. Use the menu to see the pages you can open.</p></div>`;
+    return;
+  }
   const fn = ROUTES[section] || ROUTES.home;
   try {
     await fn(parts.slice(1), $('#page'));

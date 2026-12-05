@@ -121,6 +121,8 @@ class DietPlanReplaceMealView(views.APIView):
 
 
 class DietPlanReverifyView(views.APIView):
+    permission_classes = [RoleAccess]
+    write_roles = PLANNERS + ("admin",)  # re-checking changes nothing clinical
     def post(self, request, pk):
         return success_response(verify_plan_meals(get_object_or_404(DietPlan, pk=pk)))
 

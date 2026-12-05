@@ -22,7 +22,8 @@
 }
 
 @layer components {
-  .card { @apply bg-white rounded-lg border border-slate-200; }
+  .card { @apply bg-white rounded-lg border border-slate-200 min-w-0; }
+  .grid > * { min-width: 0; }
   .card-pad { @apply p-5; }
   .card-head { @apply flex items-center justify-between gap-3 px-5 py-3.5 border-b border-slate-100; }
   .btn { @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-medium transition

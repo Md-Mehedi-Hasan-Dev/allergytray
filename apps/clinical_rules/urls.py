@@ -1,5 +1,6 @@
 from django.urls import path
 from rest_framework import generics
+from apps.accounts.permissions import CLINICIANS, RoleAccess
 from rest_framework.serializers import ModelSerializer
 
 from apps.accounts.exceptions import success_response
@@ -19,6 +20,8 @@ class MedicalConditionRuleSerializer(ModelSerializer):
 
 
 class ClinicalRuleListCreateView(generics.ListCreateAPIView):
+    permission_classes = [RoleAccess]
+    write_roles = CLINICIANS
     queryset = ClinicalRule.objects.filter(is_active=True)
     serializer_class = ClinicalRuleSerializer
 
@@ -27,6 +30,8 @@ class ClinicalRuleListCreateView(generics.ListCreateAPIView):
 
 
 class MedicalConditionRuleListCreateView(generics.ListCreateAPIView):
+    permission_classes = [RoleAccess]
+    write_roles = CLINICIANS
     queryset = MedicalConditionRule.objects.filter(is_active=True)
     serializer_class = MedicalConditionRuleSerializer
 

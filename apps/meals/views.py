@@ -3,6 +3,7 @@ from django.shortcuts import get_object_or_404
 from rest_framework import generics, status, views
 
 from apps.accounts.exceptions import success_response
+from apps.accounts.permissions import CLINICIANS, RoleAccess
 from apps.audit.services import write_audit
 from apps.common.state_machine import TransitionContext
 from apps.meals.models import Meal, MealState, MealVersion, Recipe, RecipeIngredient
@@ -11,6 +12,8 @@ from apps.meals.state_machines import MealStateMachine
 
 
 class MealListCreateView(generics.ListCreateAPIView):
+    permission_classes = [RoleAccess]
+    write_roles = CLINICIANS  # recipes are written by dietitians, physicians and admins
     queryset = Meal.objects.filter(is_active=True).prefetch_related("versions__recipe__ingredients__ingredient")
     search_fields = ("name", "description", "category")
     filterset_fields = ("category", "status", "is_available")
@@ -40,6 +43,8 @@ class MealDetailView(generics.RetrieveAPIView):
 
 
 class MealAddIngredientsView(views.APIView):
+    permission_classes = [RoleAccess]
+    write_roles = CLINICIANS  # recipes are written by dietitians, physicians and admins
     @transaction.atomic
     def post(self, request, pk):
         meal = get_object_or_404(Meal, pk=pk)
@@ -79,6 +84,8 @@ class MealAddIngredientsView(views.APIView):
 
 
 class MealCreateVersionView(views.APIView):
+    permission_classes = [RoleAccess]
+    write_roles = CLINICIANS  # recipes are written by dietitians, physicians and admins
     @transaction.atomic
     def post(self, request, pk):
         meal = get_object_or_404(Meal.objects.select_for_update(), pk=pk)
