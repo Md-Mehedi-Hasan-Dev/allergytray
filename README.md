@@ -13,7 +13,7 @@ A hospital meal-safety system that checks every tray against the patient's verif
 ![Tests](https://img.shields.io/badge/tests-96%20passing-brightgreen)
 
 <!-- Replace YOUR-LINKEDIN-PROFILE-URL below with your LinkedIn profile link -->
-[![Connect on LinkedIn](https://img.shields.io/badge/Connect%20on-LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](YOUR-LINKEDIN-PROFILE-URL)
+[![Connect on LinkedIn](https://img.shields.io/badge/Connect%20on-LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/md-mehedi-hasan-635630348/)
 
 </div>
 
