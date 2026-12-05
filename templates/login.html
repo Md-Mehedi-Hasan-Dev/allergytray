@@ -1,0 +1,63 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · AllergyTray</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+  <div class="min-h-screen grid md:grid-cols-2">
+    <section class="hidden md:flex flex-col justify-between bg-brand-900 text-white p-10">
+      <div class="flex items-center gap-2"><span class="inline-flex w-8 h-8 rounded-md bg-white text-brand-900 items-center justify-center font-semibold">A</span><span class="font-semibold">AllergyTray</span></div>
+      <div class="max-w-md">
+        <h1 class="text-white text-3xl font-semibold leading-tight">Check every hospital meal against the patient it is going to.</h1>
+        <p class="mt-4 text-brand-100">Allergies, prescribed diets and nutrition targets are checked before a meal is planned, cooked or served. Missing information is never treated as safe.</p>
+        <ul class="mt-6 space-y-2 text-sm text-brand-100">
+          <li>Safe, Warning or Unsafe, always with the reason</li>
+          <li>Diet plans signed off by a physician</li>
+          <li>Kitchen and ward hand-offs checked step by step</li>
+        </ul>
+      </div>
+      <p class="text-xs text-brand-100/70">Design Project I · ULAB CSE. Synthetic data only. Not clinically validated.</p>
+    </section>
+    <section class="flex items-center justify-center p-6">
+      <div class="w-full max-w-sm">
+        <h1 class="text-2xl">Sign in</h1>
+        <p class="muted mt-1">Use your hospital account.</p>
+        <form id="loginForm" class="mt-6 space-y-4">
+          <div><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div>
+          <div><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+          <p id="loginError" class="text-sm text-red-700 hidden"></p>
+          <button class="btn btn-primary w-full" type="submit">Sign in</button>
+        </form>
+        <div class="mt-8">
+          <p class="text-xs font-medium text-slate-500 mb-2">Demo accounts (password <code>Demo@12345</code>)</p>
+          <div class="grid grid-cols-2 gap-2" id="demoUsers"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="{% static 'js/api.js' %}"></script>
+  <script>
+    const demo = [["physician","Physician"],["dietitian","Dietitian"],["nurse","Nurse"],["kitchen","Kitchen staff"],["admin","Administrator"],["auditor","Auditor"]];
+    const box = document.getElementById('demoUsers');
+    demo.forEach(([r, label]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn btn-sm justify-start'; b.textContent = label;
+      b.onclick = () => { document.getElementById('email').value = r + '@demo.hospital'; document.getElementById('password').value = 'Demo@12345'; };
+      box.appendChild(b);
+    });
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = document.getElementById('loginError'); err.classList.add('hidden');
+      try {
+        const res = await API.post('/api/v1/auth/login/', { email: email.value.trim(), password: password.value });
+        API.setTokens(res.data.access, res.data.refresh);
+        localStorage.setItem('at_user', JSON.stringify(res.data.user));
+        location.href = new URLSearchParams(location.search).get('next') || '/home/';
+      } catch (ex) { err.textContent = ex.message || 'Sign in failed'; err.classList.remove('hidden'); }
+    });
+  </script>
+</body>
+</html>
